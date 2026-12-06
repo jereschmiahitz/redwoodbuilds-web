@@ -147,9 +147,12 @@ section[id]{scroll-margin-top:20px}
 /* payment */
 .pay{padding:60px 0 80px}
 .pay .lede{max-width:560px}
-.pay-icons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:30px 40px;margin-top:30px}
-.pay-icons img{height:46px;width:auto}
-.pay-icons img.tall{height:54px}
+.pay-icons{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:24px 48px;margin-top:40px}
+.pay-icons li{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--maroon);letter-spacing:-.1px}
+.pay-icons .pi{width:75px;height:75px;border:2.5px solid var(--maroon);border-radius:50%;display:grid;place-items:center;color:var(--maroon);transition:background .2s,color .2s}
+.pay-icons li:hover .pi{background:var(--maroon);color:#fff}
+.pay-icons svg{width:40px;height:40px}
+.pay-note{text-align:center;font-size:15px;color:var(--body);margin-top:24px}
 
 /* FAQ (home) and service list (services page) */
 .faq{padding:40px 0 60px}
@@ -310,9 +313,10 @@ form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);
   .case h3{font-size:32px;letter-spacing:-.8px}
   .case p{font-size:16px}
   .more{margin:50px 0 20px}
-  .pay-icons{gap:20px 26px}
-  .pay-icons img{height:36px}
-  .pay-icons img.tall{height:42px}
+  .pay-icons{gap:20px 10px}
+  .pay-icons .pi{width:60px;height:60px}
+  .pay-icons svg{width:32px;height:32px}
+  .pay-icons li{font-size:13px}
   .faq .wrap{grid-template-columns:1fr;gap:30px}
   .faq-side{position:static}
   .faq-side h2{font-size:38px}
