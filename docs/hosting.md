@@ -25,15 +25,26 @@ message filled in, so no message is lost.
 
 ## 3. Move the address (only when you're happy with step 1)
 
-Where redwood-builds.com's DNS lives decides the steps. Check first: the domain's registrar shows its
-nameservers. Keep any email (MX/TXT) records exactly as they are, whatever you change.
+Checked 6 Dec 2026: redwood-builds.com is registered at **Namecheap** (renews Oct 2027) and uses Namecheap's
+DNS. Email is **Namecheap Private Email** (MX mx1/mx2.privateemail.com, SPF TXT). Today `@` points at Framer
+(A 31.43.160.6 / 31.43.161.6) and `www` is a CNAME to sites.framer.app.
 
-- Pages project -> **Custom domains** -> **Set up a custom domain** -> `www.redwood-builds.com`, then again for
-  `redwood-builds.com`. Cloudflare shows the records it needs (a CNAME to `<project>.pages.dev`).
-- If DNS is at Cloudflare, it adds them for you. If DNS is elsewhere (e.g. the registrar or Framer's
-  records), replace Framer's `A`/`CNAME` records for `@` and `www` with the ones Cloudflare shows.
-- After it shows **Active**, open the site, then unpublish or remove the custom domain in Framer and
-  cancel the Framer plan.
+Plan: move the DNS to Cloudflare (as was done for protrade.work), keep every email record, then attach
+both addresses to the Pages project.
+
+1. Cloudflare (ProTrade account) -> **Add a domain** -> `redwood-builds.com` -> Free plan. Cloudflare copies the
+   existing records. Check that these came across: MX `mx1.privateemail.com` and `mx2.privateemail.com` (10),
+   TXT `v=spf1 include:spf.privateemail.com ~all`, any `default._domainkey` / DKIM TXT, and the
+   `mail`, `autodiscover`, `autoconfig` records if Namecheap had them (set those to **DNS only**, grey cloud).
+2. Delete the two Framer `A` records for `@` and the `www` CNAME to `sites.framer.app`.
+3. Pages project -> **Custom domains** -> add `redwood-builds.com`, then `www.redwood-builds.com`. Cloudflare
+   makes the records itself.
+4. Namecheap -> Domain List -> redwood-builds.com -> **Nameservers: Custom DNS** -> paste Cloudflare's two
+   nameservers -> save. It usually switches within an hour (can take up to a day).
+5. When Cloudflare says the domain is **Active**, open https://www.redwood-builds.com and https://redwood-builds.com,
+   send yourself a test email to check mail still arrives.
+6. In Framer, remove the custom domain from the project. The Framer plan is prepaid to about Sept 2027:
+   turn off auto-renew so it isn't charged again (moving early doesn't get money back).
 
 The old addresses (`/`, `/about`, `/services`, `/projects`, `/under-construction`) are the same on the new site,
 so links and Google results keep working.
