@@ -1,0 +1,48 @@
+// Builds site/ into dist/: fills in the shared header, contact section and footer,
+// the photo strip and icons, and adds ?v=<checksum> to the CSS and JS links.
+// Plain Node, no npm packages. Run: sh scripts/build.sh
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const src = path.join(root, 'site');
+// PREVIEW=1 makes dist-preview/ with relative links (for opening the files without a web server).
+const preview = process.env.PREVIEW === '1';
+const out = path.join(root, preview ? 'dist-preview' : 'dist');
+fs.rmSync(out, { recursive: true, force: true });
+fs.cpSync(src, out, { recursive: true, filter: (p) => !p.includes(`${path.sep}_partials`) });
+
+const part = (n) => fs.readFileSync(path.join(src, '_partials', n + '.html'), 'utf8').trim();
+const hash = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(src, f))).digest('hex').slice(0, 8);
+const v = { css: hash('css/site.css'), js: hash('js/site.js') };
+
+const arrow = '<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>';
+const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>';
+const shots = fs.readdirSync(path.join(src, 'img/gallery')).filter((f) => f.endsWith('.webp')).sort();
+const strip = (hidden) => shots.map((f) => `<img src="/img/gallery/${f}" alt="${hidden ? '' : 'Redwood Builds project photo'}" width="400" height="500" loading="lazy"${hidden ? ' aria-hidden="true"' : ''}>`).join('\n      ');
+const gallery = strip(false) + '\n      ' + strip(true); // twice, so the strip loops without a gap
+
+for (const f of fs.readdirSync(out).filter((f) => f.endsWith('.html'))) {
+  const p = path.join(out, f);
+  let h = fs.readFileSync(p, 'utf8')
+    .replace('<!-- @head -->', part('head'))
+    .replace('<!-- @header -->', part('header'))
+    .replace('<!-- @contact -->', part('contact'))
+    .replace('<!-- @footer -->', part('footer'))
+    .replace('<!-- @gallery -->', gallery)
+    .replaceAll('{{arrow}}', arrow)
+    .replaceAll('{{star}}', star)
+    .replace('/css/site.css"', `/css/site.css?v=${v.css}"`)
+    .replace('/js/site.js"', `/js/site.js?v=${v.js}"`);
+  if (preview) {
+    h = h.replace(/(href|src|srcset)="([^"]*)"/g, (m, a, v) => `${a}="${v.replace(/(^|, )\/(?!\/)([^ ",?#]*)/g, (x, pre, p) => {
+      if (!p) return pre + 'index.html';
+      if (!/\.[a-z0-9]+$/i.test(p)) p += '.html';
+      return pre + p;
+    })}"`);
+  }
+  if (/<!-- @|\{\{/.test(h)) throw new Error(`Unfilled placeholder in ${f}`);
+  fs.writeFileSync(p, h);
+}
+console.log(`Built ${fs.readdirSync(out).filter((f) => f.endsWith('.html')).length} pages into ${path.basename(out)}/`);
