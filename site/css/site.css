@@ -170,6 +170,24 @@ section[id]{scroll-margin-top:20px}
 .qa .body{padding:0 20px 20px;font-size:16px;line-height:1.55;color:var(--body)}
 .svc-page{padding:20px 0 40px}
 
+/* ---------- client portal ---------- */
+.nav a.nav-cta{border:1.5px solid rgba(255,255,255,.55);border-radius:50px;padding:9px 18px;margin-left:8px}
+.nav a.nav-cta:hover{background:#fff;color:var(--maroon)}
+.portal{padding:40px 0 80px}
+.portal-box{background:var(--maroon);color:#fff;border-radius:var(--r);padding:60px;display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
+.portal-copy h2{font-size:42px;font-weight:500;line-height:1.1;letter-spacing:-1px;margin:14px 0 16px}
+.portal-copy>p{font-size:18px;line-height:1.5;color:var(--soft)}
+.portal-btns{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin:28px 0 22px}
+.portal-link{color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45)}
+.portal-link:hover{text-decoration-color:#fff}
+.portal-small{font-size:15px!important;opacity:.85}
+.portal-feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:28px 30px}
+.portal-feats li{display:flex;gap:14px;align-items:flex-start}
+.portal-feats .pi{flex:none;width:52px;height:52px;border:2px solid rgba(255,255,255,.7);border-radius:50%;display:grid;place-items:center}
+.portal-feats svg{width:26px;height:26px}
+.portal-feats h3{font-size:18px;font-weight:600;letter-spacing:-.2px;margin:2px 0 4px}
+.portal-feats p{font-size:15px;line-height:1.45;color:var(--soft)}
+
 /* ---------- contact ---------- */
 .contact{padding:0 10px}
 .contact-box{background:var(--maroon);color:#fff;border-radius:var(--r);max-width:1400px;margin:0 auto;padding:60px 0}
@@ -260,6 +278,7 @@ form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);
   .faq .wrap{grid-template-columns:300px 1fr;gap:50px}
   .contact-box .wrap{grid-template-columns:1fr;gap:50px;padding:0 50px}
   .about-top .wrap{grid-template-columns:300px 1fr}
+  .portal-box{grid-template-columns:1fr;gap:44px;padding:50px}
   .uc h1{font-size:52px}
 }
 
@@ -270,6 +289,7 @@ form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);
   .nav{position:absolute;top:70px;left:16px;right:16px;flex-direction:column;gap:2px;background:var(--maroon);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
   .menu-open .nav{opacity:1;visibility:visible;transform:none}
   .nav a{font-size:20px;padding:12px 14px}
+  .nav a.nav-cta{margin:8px 0 2px;text-align:center}
 }
 
 /* ---------- phone ---------- */
@@ -318,6 +338,11 @@ form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);
   .pay-icons svg{width:32px;height:32px}
   .pay-icons li{font-size:13px}
   .faq .wrap{grid-template-columns:1fr;gap:30px}
+  .portal{padding:20px 0 50px}
+  .portal-box{padding:36px 22px}
+  .portal-copy h2{font-size:34px}
+  .portal-feats{grid-template-columns:1fr;gap:22px}
+  .portal-btns .btn{white-space:normal}
   .faq-side{position:static}
   .faq-side h2{font-size:38px}
   .qa summary,.qa .row{font-size:17px;padding:14px 16px}
