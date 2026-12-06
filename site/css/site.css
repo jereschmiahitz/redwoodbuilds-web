@@ -91,9 +91,9 @@ section[id]{scroll-margin-top:20px}
 .intro .wrap{display:flex;flex-direction:column;gap:30px}
 .intro .brand{width:390px;max-width:100%}
 .intro-text{font-size:22px;line-height:1.5;letter-spacing:-.3px;color:var(--body)}
-.socials{display:flex;justify-content:center;gap:65px;margin:30px 0 20px}
-.socials img{width:75px;height:75px;transition:transform .2s}
-.socials a:hover img{transform:scale(1.07)}
+.socials{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:24px 48px;margin:30px 0 20px}
+.socials a{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--maroon);letter-spacing:-.1px}
+.socials a:hover .pi{background:var(--maroon);color:#fff}
 
 /* photo ticker */
 .ticker{overflow:hidden;padding:40px 0 20px}
@@ -152,9 +152,9 @@ section[id]{scroll-margin-top:20px}
 .pay .lede{max-width:560px}
 .pay-icons{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:24px 48px;margin-top:40px}
 .pay-icons li{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--maroon);letter-spacing:-.1px}
-.pay-icons .pi{width:75px;height:75px;border:2.5px solid var(--maroon);border-radius:50%;display:grid;place-items:center;color:var(--maroon);transition:background .2s,color .2s}
+.pay-icons .pi,.socials .pi{width:75px;height:75px;border:2.5px solid var(--maroon);border-radius:50%;display:grid;place-items:center;color:var(--maroon);transition:background .2s,color .2s}
 .pay-icons li:hover .pi{background:var(--maroon);color:#fff}
-.pay-icons svg{width:40px;height:40px}
+.pay-icons svg,.socials svg{width:40px;height:40px}
 .pay-note{text-align:center;font-size:15px;color:var(--body);margin-top:24px}
 
 /* FAQ (home) and service list (services page) */
@@ -208,9 +208,10 @@ section[id]{scroll-margin-top:20px}
 .facts a:hover{color:#fff;text-decoration:underline}
 .follow{margin-top:24px}
 .follow p{font-weight:600;font-size:18px;margin-bottom:12px}
-.follow .ic{display:flex;gap:16px}
-.follow svg{width:24px;height:24px;fill:#fff;transition:opacity .2s}
-.follow a:hover svg{opacity:.75}
+.follow .ic{display:flex;gap:14px}
+.follow a{width:50px;height:50px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff;transition:background .2s,color .2s}
+.follow a:hover{background:#fff;color:var(--maroon)}
+.follow svg{width:26px;height:26px}
 form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);display:grid;gap:14px}
 .cf label{display:grid;gap:8px;font-size:14px;font-weight:500}
 .cf label b{color:#e00;font-weight:500}
@@ -328,8 +329,10 @@ form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);
   .band p{font-size:18px}
   .intro{padding:60px 0 30px}
   .intro-text{font-size:20px}
-  .socials{gap:30px}
-  .socials img{width:60px;height:60px}
+  .socials{gap:20px 30px}
+  .socials .pi{width:60px;height:60px}
+  .socials svg{width:32px;height:32px}
+  .socials a{font-size:13px}
   .ticker img{width:260px;height:325px}
   .ticker-track{gap:16px}
   .stats{padding:50px 0 60px}
@@ -350,7 +353,7 @@ form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);
   .case p{font-size:16px}
   .more{margin:50px 0 20px}
   .pay-icons{gap:20px 10px}
-  .pay-icons .pi{width:60px;height:60px}
+  .pay-icons .pi,.socials .pi{width:60px;height:60px}
   .pay-icons svg{width:32px;height:32px}
   .pay-icons li{font-size:13px}
   .faq .wrap{grid-template-columns:1fr;gap:30px}

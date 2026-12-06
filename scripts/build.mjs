@@ -19,6 +19,7 @@ const v = { css: hash('css/site.css'), js: hash('js/site.js') };
 
 const arrow = '<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>';
 const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>';
+const icons = { fb: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 6H22V2.5h-3.2C15.3 2.5 13.5 4.6 13.5 8v4H10v3.8h3.5V29.5h4V15.8H21l.6-3.8h-4.1V9c0-1.9.6-3 2-3z"/></svg>', ig: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6.5"/><circle cx="16" cy="16" r="5"/><circle cx="22.2" cy="9.8" r=".6" fill="currentColor"/></svg>', th: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.6 10.6C21.4 6.9 18.8 5 15.8 5 10.6 5 7.5 9.4 7.5 16s3.1 11 8.3 11c4.4 0 7.7-2.6 7.7-6.3 0-3.2-2.7-5.2-6.6-5.2-3 0-4.9 1.4-4.9 3.4 0 1.9 1.7 3.1 3.8 3.1 3.3 0 5-2.6 5-6.6 0-3.3-1.9-5.4-4.8-5.4-1.6 0-2.9.7-3.7 1.8"/></svg>' };
 const shots = fs.readdirSync(path.join(src, 'img/gallery')).filter((f) => f.endsWith('.webp')).sort();
 const strip = (hidden) => shots.map((f) => `<img src="/img/gallery/${f}" alt="${hidden ? '' : 'Redwood Builds project photo'}" width="400" height="500" loading="lazy"${hidden ? ' aria-hidden="true"' : ''}>`).join('\n      ');
 const gallery = strip(false) + '\n      ' + strip(true); // twice, so the strip loops without a gap
@@ -32,6 +33,7 @@ for (const f of fs.readdirSync(out).filter((f) => f.endsWith('.html'))) {
     .replace('<!-- @footer -->', part('footer'))
     .replace('<!-- @gallery -->', gallery)
     .replaceAll('{{arrow}}', arrow)
+    .replace(/\{\{ico_(fb|ig|th)\}\}/g, (m, k) => icons[k])
     .replaceAll('{{star}}', star)
     .replace('/css/site.css"', `/css/site.css?v=${v.css}"`)
     .replace('/js/site.js"', `/js/site.js?v=${v.js}"`);
