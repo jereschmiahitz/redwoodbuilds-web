@@ -118,7 +118,9 @@ section[id]{scroll-margin-top:20px}
 /* ---------- services (home) ---------- */
 .services{background:var(--tint);padding:120px 0}
 .svc-grid{display:grid;grid-template-columns:620px 1fr;gap:60px;align-items:center;margin-top:60px}
-.svc-grid>img{width:100%;aspect-ratio:620/697;object-fit:cover;border-radius:var(--r)}
+.svc-pic{position:relative;width:100%;aspect-ratio:620/697;border-radius:var(--r);overflow:hidden;background:#e9e6e6}
+.svc-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform 1.1s cubic-bezier(.22,.8,.25,1)}
+.svc-pic img.on{opacity:1;transform:none}
 .acc{border-top:1px solid transparent}
 .acc details{border-bottom:1px solid var(--line)}
 .acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:22px;font-weight:500;line-height:1.4;letter-spacing:-.2px;color:var(--maroon)}
@@ -345,6 +347,7 @@ form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);
   .socials svg{width:32px;height:32px}
   .socials a{font-size:13px}
   .ticker img{width:260px;height:325px}
+  .svc-pic{aspect-ratio:4/3}
   .ticker-track{gap:16px}
   .tk-nav{display:none}
   .stats{padding:50px 0 60px}

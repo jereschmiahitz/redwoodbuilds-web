@@ -40,6 +40,13 @@
       if (!open) { d.open = false; body.getAnimations().forEach(function (x) { x.cancel(); }); }
     };
   }
+  // What we do: the photo follows the service that is open.
+  function svcPic(k) {
+    var box = document.querySelector('.svc-pic'); if (!box) return;
+    var next = box.querySelector('img[data-k="' + k + '"]'); if (!next || next.classList.contains('on')) return;
+    box.querySelectorAll('img.on').forEach(function (i) { i.classList.remove('on'); });
+    next.classList.add('on');
+  }
   document.querySelectorAll('[data-one-open]').forEach(function (group) {
     group.querySelectorAll('details > summary').forEach(function (s) {
       s.addEventListener('click', function (e) {
@@ -47,6 +54,7 @@
         var d = s.parentNode, open = !d.open || d.classList.contains('closing');
         if (open) group.querySelectorAll('details[open]').forEach(function (o) { if (o !== d && !o.classList.contains('closing')) accAnim(o, false); });
         accAnim(d, open);
+        if (open && d.dataset.k) svcPic(d.dataset.k);
       });
     });
   });
