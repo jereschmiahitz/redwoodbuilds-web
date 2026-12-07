@@ -171,6 +171,30 @@
     if (hit && hit.classList.contains('case')) setTimeout(function () { open(hit, 0); }, 500);
   }
 
+  // Photo strip: swipe, drag or use the arrows; it never moves by itself.
+  var tk = document.querySelector('.ticker-track');
+  if (tk) {
+    var prevB = document.querySelector('.tk-nav.prev'), nextB = document.querySelector('.tk-nav.next');
+    function step() { var im = tk.querySelector('img'); return im ? im.offsetWidth + parseFloat(getComputedStyle(tk).columnGap || 30) : 400; }
+    function by(dir) { var n = Math.max(1, Math.floor((tk.clientWidth * .8) / step())); tk.scrollBy({ left: dir * n * step(), behavior: still ? 'auto' : 'smooth' }); }
+    function upd() { prevB.disabled = tk.scrollLeft < 8; nextB.disabled = tk.scrollLeft > tk.scrollWidth - tk.clientWidth - 8; }
+    prevB.addEventListener('click', function () { by(-1); });
+    nextB.addEventListener('click', function () { by(1); });
+    tk.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    tk.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } });
+    var dx = null, sl = 0, moved = false;
+    tk.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; dx = e.clientX; sl = tk.scrollLeft; moved = false; });
+    window.addEventListener('pointermove', function (e) {
+      if (dx === null) return;
+      if (!moved && Math.abs(e.clientX - dx) > 4) { moved = true; tk.classList.add('drag'); }
+      if (moved) tk.scrollLeft = sl - (e.clientX - dx);
+    });
+    window.addEventListener('pointerup', function () {
+      if (dx === null) return; dx = null;
+      if (moved) { var left = tk.scrollLeft; tk.classList.remove('drag'); tk.scrollLeft = left; var s2 = step(); tk.scrollTo({ left: Math.round(left / s2) * s2, behavior: still ? 'auto' : 'smooth' }); }
+    });
+  }
+
   document.querySelectorAll('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });
 
   // Contact form: sends to /api/contact; falls back to opening an email if that isn't set up.

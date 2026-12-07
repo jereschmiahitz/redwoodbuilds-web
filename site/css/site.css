@@ -96,11 +96,17 @@ section[id]{scroll-margin-top:20px}
 .socials a:hover .pi{background:var(--maroon);color:#fff}
 
 /* photo ticker */
-.ticker{overflow:hidden;padding:40px 0 20px}
-.ticker-track{display:flex;gap:30px;width:max-content;animation:tick 55s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
-.ticker img{width:400px;height:500px;object-fit:cover;flex:none}
-@keyframes tick{to{transform:translateX(-50%)}}
+.ticker{position:relative;padding:40px 0 20px}
+.ticker-track{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;outline:none}
+.ticker-track::-webkit-scrollbar{display:none}
+.ticker-track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.ticker-track.drag img{pointer-events:none}
+.ticker img{width:400px;height:500px;object-fit:cover;flex:none;scroll-snap-align:start;border-radius:var(--r);-webkit-user-drag:none}
+.tk-nav{position:absolute;top:calc(50% + 10px);margin-top:-26px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--maroon);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px -6px rgba(0,0,0,.35);transition:opacity .25s,transform .2s}
+.tk-nav:hover{transform:scale(1.08)}
+.tk-nav svg{width:24px;height:24px}
+.tk-nav.prev{left:24px}.tk-nav.next{right:24px}
+.tk-nav[disabled]{opacity:0;pointer-events:none}
 
 /* stats */
 .stats{padding:80px 0 100px}
@@ -274,8 +280,6 @@ form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv,.acc.rv details,.qa.rv>*{opacity:1;transform:none;transition:none}
-  .ticker-track{animation:none}
-  .ticker{overflow-x:auto}
 }
 
 /* ---------- tablet ---------- */
@@ -335,6 +339,7 @@ form.cf{background:#fff;border-radius:var(--r);padding:20px;color:var(--maroon);
   .socials a{font-size:13px}
   .ticker img{width:260px;height:325px}
   .ticker-track{gap:16px}
+  .tk-nav{display:none}
   .stats{padding:50px 0 60px}
   .stats .wrap{grid-template-columns:1fr;gap:40px}
   .stat .num{font-size:60px;margin-bottom:10px}
