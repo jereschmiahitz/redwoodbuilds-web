@@ -2,7 +2,7 @@
 // Emails the contact form to Redwood Builds through Resend.
 // Settings (Cloudflare Pages > Settings > Variables and secrets):
 //   RESEND_API_KEY  (secret, required)   CONTACT_TO (optional, default jeremiah@redwood-builds.com)
-//   CONTACT_FROM    (optional, default "Redwood Builds website <no-reply@protrade.work>")
+//   CONTACT_FROM    (optional, default "Redwood Builds website <no-reply@redwood-builds.com>")
 // Without RESEND_API_KEY it answers 503 and the page opens the visitor's email app instead.
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env }) {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: env.CONTACT_FROM || 'Redwood Builds website <no-reply@protrade.work>',
+      from: env.CONTACT_FROM || 'Redwood Builds website <no-reply@redwood-builds.com>',
       to: [env.CONTACT_TO || 'jeremiah@redwood-builds.com'],
       reply_to: email,
       subject: `Website inquiry from ${name}`,

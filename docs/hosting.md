@@ -12,13 +12,14 @@ free `*.pages.dev` address to check, and only then move the real address over.
 
 ## 2. Contact form email (optional but recommended)
 
-The form sends email through Resend (the same Resend account ProTrade uses).
+The form sends email through Resend (Redwood's own Resend team, with redwood-builds.com verified as a
+sending domain: add Resend's DKIM/SPF records at the DNS host, leave receiving off).
 Pages project -> **Settings** -> **Variables and secrets** -> add, for Production:
 
 - `RESEND_API_KEY` (type **Secret**): a Resend API key with "Sending access".
 - `CONTACT_TO` (optional): where messages go. Default `jeremiah@redwood-builds.com`.
-- `CONTACT_FROM` (optional): default `Redwood Builds website <no-reply@protrade.work>`. To send from
-  redwood-builds.com instead, verify that domain in Resend first.
+- `CONTACT_FROM` (optional): default `Redwood Builds website <no-reply@redwood-builds.com>` (needs the
+  domain verified in Resend). Replies go straight to the visitor (reply-to is their email).
 
 Redeploy after adding them. Until the key is set, pressing Send opens the visitor's email app with the
 message filled in, so no message is lost.
