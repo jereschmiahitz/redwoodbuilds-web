@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<title>Shop - Redwood Builds</title>
+<meta name="description" content="Redwood Builds sweatshirts and apparel. Printed to order and shipped to your door.">
+<meta property="og:title" content="Shop - Redwood Builds">
+<meta property="og:description" content="Redwood Builds sweatshirts and apparel, printed to order and shipped to your door.">
+<meta property="og:url" content="https://www.redwood-builds.com/shop">
+<link rel="canonical" href="https://www.redwood-builds.com/shop">
+</head>
+<body class="shop-page">
+<!-- @header -->
+<main>
+  <section class="band on-dark">
+    <div class="sec-head wrap">
+      <span class="badge">Shop</span>
+      <h1>Redwood Builds gear</h1>
+      <p>Sweatshirts made for Duluth winters. Each one is printed when you order it and shipped straight to your door.</p>
+    </div>
+  </section>
+
+  <section class="shop">
+    <div class="wrap">
+      <p class="shop-note" hidden></p>
+      <div class="shop-grid" aria-live="polite">
+        <div class="shop-card skel" aria-hidden="true"><div class="pic"></div><div class="txt"></div></div>
+        <div class="shop-card skel" aria-hidden="true"><div class="pic"></div><div class="txt"></div></div>
+        <div class="shop-card skel" aria-hidden="true"><div class="pic"></div><div class="txt"></div></div>
+      </div>
+      <ul class="shop-facts">
+        <li><b>Printed to order</b>Nothing sits in a warehouse. Your piece is made for you.</li>
+        <li><b>Ships in about a week</b>Most orders are printed in 2 to 5 business days, then shipped.</li>
+        <li><b>Questions?</b>Send us a message below and we’ll help with sizing or an order.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- product view -->
+  <div class="sp" hidden role="dialog" aria-modal="true" aria-labelledby="sp-name">
+    <div class="sp-back"></div>
+    <div class="sp-box">
+      <button type="button" class="sp-x" aria-label="Close">×</button>
+      <div class="sp-pic"><img alt="" width="600" height="600"></div>
+      <div class="sp-info">
+        <h2 id="sp-name"></h2>
+        <p class="sp-price"></p>
+        <fieldset class="opt sp-colors"><legend>Color: <span></span></legend><div class="chips"></div></fieldset>
+        <fieldset class="opt sp-sizes"><legend>Size</legend><div class="chips"></div></fieldset>
+        <div class="sp-qty"><label for="sp-q">Quantity</label><div class="stepper"><button type="button" data-d="-1" aria-label="One less">−</button><input id="sp-q" type="number" min="1" max="10" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="One more">+</button></div></div>
+        <button type="button" class="btn light sp-add">Add to cart <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <p class="sp-msg" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- cart -->
+  <button type="button" class="cart-fab" hidden aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n">0</span></button>
+  <aside class="cart" hidden aria-label="Cart">
+    <div class="cart-back"></div>
+    <div class="cart-box">
+      <div class="cart-top"><h2>Your cart</h2><button type="button" class="cart-x" aria-label="Close cart">×</button></div>
+      <ul class="cart-list"></ul>
+      <div class="cart-foot">
+        <p class="cart-sub"><span>Subtotal</span><b></b></p>
+        <p class="cart-fine">Shipping and any tax are added at checkout.</p>
+        <button type="button" class="btn glass cart-go">Checkout {{arrow}}</button>
+        <p class="cart-msg" role="status"></p>
+      </div>
+    </div>
+  </aside>
+
+<!-- @contact -->
+</main>
+<!-- @footer -->
+<script src="/js/shop.js" defer></script>
+</body>
+</html>

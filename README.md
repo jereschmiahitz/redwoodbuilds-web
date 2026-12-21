@@ -18,6 +18,7 @@ site/                 the website
   img/                photos (WebP), logos, icons
   fonts/              Manrope
 functions/api/contact.js   sends the contact form by email (Cloudflare Pages Function + Resend)
+functions/api/shop/        the shop: Printful products, Stripe checkout, order to Printful (see docs/shop.md)
 scripts/build.sh      builds site/ into dist/
 docs/hosting.md       Cloudflare Pages set-up and moving redwood-builds.com off Framer
 ```

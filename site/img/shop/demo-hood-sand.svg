@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#e9ecf2"/>
+<path d="M240 108c18 12 38 18 60 18s42-6 60-18l84 30c26 9 40 28 48 54l56 196c4 14-4 24-18 28l-40 10c-12 3-22-3-26-14l-38-120v260c0 14-10 24-24 24H198c-14 0-24-10-24-24V292l-38 120c-4 11-14 17-26 14l-40-10c-14-4-22-14-18-28l56-196c8-26 22-45 48-54z" fill="#d8c8ac" stroke="rgba(0,0,0,.18)" stroke-width="3"/>
+<path d="M174 520h252M106 404l50 13M494 404l-50 13" stroke="rgba(0,0,0,.16)" stroke-width="10" stroke-linecap="round"/>
+<path d="M232 130c0-50 30-82 68-82s68 32 68 82c-20 22-44 30-68 30s-48-8-68-30z" fill="#d8c8ac" stroke="rgba(0,0,0,.18)" stroke-width="3"/><path d="M262 150c8 20 22 30 38 30s30-10 38-30" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="4"/><path d="M286 178v46M314 178v46" stroke="#520000" stroke-width="4" stroke-linecap="round"/><path d="M220 430h160v52c0 8-6 12-12 12H232c-6 0-12-4-12-12z" fill="rgba(0,0,0,.08)"/>
+<g fill="#520000" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="700"><text x="300" y="300" font-size="36" letter-spacing="4">REDWOOD</text><text x="300" y="334" font-size="18" letter-spacing="8">BUILDS</text></g>
+</svg>
