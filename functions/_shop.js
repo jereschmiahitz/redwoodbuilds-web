@@ -38,7 +38,7 @@ const sizeRank = (s) => { const i = SIZE_ORDER.indexOf(String(s).toUpperCase());
 export function shapeProduct(d) {
   const sp = d.sync_product || {};
   const variants = (d.sync_variants || [])
-    .filter((v) => !v.is_ignored && v.synced !== false && v.availability_status !== 'discontinued')
+    .filter((v) => !v.is_ignored && v.availability_status !== 'discontinued')
     .map((v) => {
       const guess = split(v.name);
       const preview = (v.files || []).find((f) => f.type === 'preview');
@@ -74,12 +74,12 @@ export async function catalog(env, ctx) {
 
   const list = await printful(env, '/store/products?limit=100');
   if (!list.ok) throw new Error(`Printful products ${list.status}: ${JSON.stringify(list.body && list.body.error)}`);
-  const ids = (list.body.result || []).filter((p) => p.synced > 0 || p.variants > 0).map((p) => p.id);
+  const ids = (list.body.result || []).filter((p) => !p.is_ignored).map((p) => p.id);
   const details = await Promise.all(ids.map((id) => printful(env, `/store/products/${id}`)));
   const products = details.filter((d) => d.ok).map((d) => shapeProduct(d.body.result)).filter(Boolean);
   const data = { demo: false, products };
 
-  if (cache) {
+  if (cache && products.length) {
     const res = new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=600' } });
     const p = cache.put(key, res);
     if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
