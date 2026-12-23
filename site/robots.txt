@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /shop-thanks
 
 Sitemap: https://www.redwood-builds.com/sitemap.xml
