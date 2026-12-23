@@ -1,7 +1,8 @@
 // Cloudflare Pages Function: POST /api/shop/webhook   (Stripe sends checkout.session.completed here)
 // After a paid checkout it sends the order to Printful, which prints and ships it, and emails Redwood Builds.
-// By default the Printful order is a draft, so it can be checked in Printful and confirmed by hand.
-// Set SHOP_AUTO_CONFIRM=1 to have Printful start printing right away (Printful then charges its cost).
+// Live orders are confirmed in Printful right away, so Printful charges its cost and starts printing.
+// Stripe test-mode orders stay drafts in Printful, so a test purchase never prints or costs anything.
+// Set SHOP_AUTO_CONFIRM=0 to make every order a draft you confirm by hand in Printful.
 import { json, esc, printful, verifyStripe } from '../../_shop.js';
 
 export async function onRequestPost({ request, env }) {
@@ -42,7 +43,7 @@ export async function onRequestPost({ request, env }) {
     items,
     retail_costs: { currency: String(s.currency || 'usd').toUpperCase(), subtotal: (s.amount_subtotal / 100).toFixed(2), shipping: ((s.total_details && s.total_details.amount_shipping || 0) / 100).toFixed(2), tax: ((s.total_details && s.total_details.amount_tax || 0) / 100).toFixed(2) },
   };
-  const confirm = env.SHOP_AUTO_CONFIRM === '1';
+  const confirm = event.livemode === true && env.SHOP_AUTO_CONFIRM !== '0';
   const r = await printful(env, `/orders?confirm=${confirm}`, { method: 'POST', body: JSON.stringify(order) });
   const dup = !r.ok && /external.?id/i.test(JSON.stringify(r.body || '')) && /exist|already|unique/i.test(JSON.stringify(r.body || ''));
   if (!r.ok && !dup) {
@@ -50,7 +51,7 @@ export async function onRequestPost({ request, env }) {
     await notify(env, s, items, `Printful did not accept this order (${r.status}). Make it by hand in Printful.`);
     return json({ error: 'printful_failed' }, 500); // Stripe will retry
   }
-  if (!dup) await notify(env, s, items, confirm ? 'Sent to Printful and confirmed: it is being printed.' : 'Sent to Printful as a draft: open Printful > Orders and confirm it to start printing.');
+  if (!dup) await notify(env, s, items, confirm ? 'Sent to Printful and confirmed: it is being printed.' : event.livemode ? 'Sent to Printful as a draft: open Printful > Orders and confirm it to start printing.' : 'Test order: sent to Printful as a draft only. Delete it in Printful > Orders.');
   return json({ ok: true, printful: dup ? 'already_sent' : r.body && r.body.result && r.body.result.id });
 }
 

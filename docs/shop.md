@@ -42,18 +42,19 @@ Pages project **redwoodbuilds-web** -> **Settings** -> **Variables and secrets**
 | `STRIPE_WEBHOOK_SECRET` | Secret | Stripe webhook signing secret |
 | `SHOP_SHIPPING_CENTS` | Text | flat shipping per order in cents, default `800` ($8) |
 | `SHOP_COUNTRIES` | Text | where you ship, default `US` (e.g. `US,CA`) |
-| `SHOP_AUTO_CONFIRM` | Text | `1` = Printful starts printing right away. Default: the order waits as a draft in Printful until you confirm it |
+| `SHOP_AUTO_CONFIRM` | Text | leave unset: paid orders go straight to Printful and print right away. `0` = orders wait as drafts in Printful until you confirm them |
 | `SHOP_STRIPE_TAX` | Text | `1` = Stripe adds sales tax (turn on Stripe Tax first) |
 | `SHOP_NOTIFY_TO` | Text | who gets the "new order" email, default `jeremiah@redwood-builds.com` (uses the existing `RESEND_API_KEY`) |
 
 Redeploy after changing them.
 
 ### 4. Test
-With Stripe **test** keys, buy one item with card `4242 4242 4242 4242`. A draft order should appear in
-Printful -> Orders and an email should arrive. Delete that draft in Printful, then switch to the live keys.
+With Stripe **test** keys, buy one item with card `4242 4242 4242 4242`. Test orders are never confirmed, so
+a **draft** order should appear in Printful -> Orders (nothing is printed or charged) and an email should arrive.
+Delete that draft in Printful, then switch to the live keys. From then on, paid orders print automatically.
 
 ## Day to day
 - New product or price change: do it in Printful. The site picks it up within about 10 minutes.
-- Each paid order: with the default settings, open Printful -> Orders and confirm the draft. Printful then
-  charges its cost to the card on the Printful account and ships it.
+- Each paid order goes straight to Printful, which charges its cost to the card on the Printful account,
+  prints it and ships it. Nothing to click. If Printful ever refuses an order, the order email says so.
 - Refunds: in Stripe. Cancel the Printful order too if it isn't printed yet.
