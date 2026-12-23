@@ -48,10 +48,14 @@ Pages project **redwoodbuilds-web** -> **Settings** -> **Variables and secrets**
 
 Redeploy after changing them.
 
-### 4. Test
-With Stripe **test** keys, buy one item with card `4242 4242 4242 4242`. Test orders are never confirmed, so
+### 4. Test (on the preview first)
+Put the Stripe **test** keys (`sk_test_...`) and the Printful token under the **Preview** environment in step 3.
+In Stripe **test mode**, add a webhook endpoint for the preview:
+`https://shop.redwoodbuilds-web-9rc.pages.dev/api/shop/webhook` (same two events), and put its signing secret
+in `STRIPE_WEBHOOK_SECRET` under Preview. Redeploy the `shop` branch, open
+`https://shop.redwoodbuilds-web-9rc.pages.dev/shop`, and with the test keys buy one item with card `4242 4242 4242 4242`. Test orders are never confirmed, so
 a **draft** order should appear in Printful -> Orders (nothing is printed or charged) and an email should arrive.
-Delete that draft in Printful, then switch to the live keys. From then on, paid orders print automatically.
+Delete that draft in Printful. Going live then means the live keys and the live webhook from steps 2 and 3 under **Production**. From then on, paid orders print automatically.
 
 ## Day to day
 - New product or price change: do it in Printful. The site picks it up within about 10 minutes.
