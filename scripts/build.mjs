@@ -15,7 +15,7 @@ fs.cpSync(src, out, { recursive: true, filter: (p) => !p.includes(`${path.sep}_p
 
 const part = (n) => fs.readFileSync(path.join(src, '_partials', n + '.html'), 'utf8').trim();
 const hash = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(src, f))).digest('hex').slice(0, 8);
-const v = { css: hash('css/site.css'), js: hash('js/site.js') };
+const v = { css: hash('css/site.css'), js: hash('js/site.js'), shop: hash('js/shop.js') };
 
 const arrow = '<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>';
 const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>';
@@ -36,7 +36,8 @@ for (const f of fs.readdirSync(out).filter((f) => f.endsWith('.html'))) {
     .replace(/\{\{ico_(fb|ig|th)\}\}/g, (m, k) => icons[k])
     .replaceAll('{{star}}', star)
     .replace('/css/site.css"', `/css/site.css?v=${v.css}"`)
-    .replace('/js/site.js"', `/js/site.js?v=${v.js}"`);
+    .replace('/js/site.js"', `/js/site.js?v=${v.js}"`)
+    .replace('/js/shop.js"', `/js/shop.js?v=${v.shop}"`);
   if (preview) {
     h = h.replace(/(href|src|srcset)="([^"]*)"/g, (m, a, v) => `${a}="${v.replace(/(^|, )\/(?!\/)([^ ",?#]*)/g, (x, pre, p) => {
       if (!p) return pre + 'index.html';
