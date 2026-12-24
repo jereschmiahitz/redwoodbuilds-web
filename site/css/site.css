@@ -212,6 +212,7 @@ section[id]{scroll-margin-top:20px}
 
 /* ---------- contact ---------- */
 .contact{padding:0 10px}
+.band+.contact{margin-top:10px} /* same white gap above the card as at its sides and below */
 .contact-box{background:var(--maroon);color:#fff;border-radius:var(--r);max-width:1400px;margin:0 auto;padding:60px 0}
 .contact-box .wrap{display:grid;grid-template-columns:1fr 550px;gap:100px;align-items:start;padding:0 70px}
 .contact h2{font-size:50px;font-weight:500;line-height:1.1;letter-spacing:-.8px;margin:12px 0 18px}
